@@ -300,10 +300,29 @@
 
     const label = document.createElement("div");
     label.className = "rapper-name";
-    label.textContent = rapper.name;
+    const labelText = document.createElement("span");
+    labelText.className = "rapper-name-text";
+    labelText.textContent = rapper.name;
+    label.appendChild(labelText);
     card.appendChild(label);
 
     return card;
+  }
+
+  // 保持手机端档位区卡片与待排区 5 列卡片尺寸严格一致
+  function syncCardSize() {
+    if (window.innerWidth <= 640 && poolListEl) {
+      const style = window.getComputedStyle(poolListEl);
+      const padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      const gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 4;
+      const innerWidth = poolListEl.clientWidth - padX;
+      if (innerWidth > 100) {
+        const colWidth = Math.floor(((innerWidth - gap * 4) / 5) * 100) / 100;
+        document.documentElement.style.setProperty("--card-size", `${colWidth}px`);
+      }
+    } else {
+      document.documentElement.style.removeProperty("--card-size");
+    }
   }
 
   function renderAll() {
@@ -887,6 +906,8 @@
   // 初始化
   loadState();
   renderAll();
+  syncCardSize();
+  window.addEventListener("resize", syncCardSize);
   initSortable();
   bindEvents();
 })();

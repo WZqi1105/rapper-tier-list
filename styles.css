@@ -18,7 +18,7 @@
   --tier-unknown: #fce281;
   --tier-why-on-list: #cecece;
 
-  --card-size: 82px;
+  --card-size: 74px;
   --label-width: 118px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -400,14 +400,25 @@ body {
 .rapper-name {
   background-color: #161616;
   color: #faf9f5;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
-  line-height: 1.25;
-  padding: 4px 4px 5px;
+  line-height: 1.18;
+  min-height: 30px;
+  padding: 3px 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.rapper-name-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+  width: 100%;
 }
 
 /* 自定义歌手右上角删除按钮 */
@@ -555,6 +566,7 @@ body {
 
 .pool-empty-hint {
   width: 100%;
+  grid-column: 1 / -1;
   padding: 20px 8px;
   text-align: center;
   font-size: 13px;
@@ -780,14 +792,16 @@ body {
 .export-stage-card-name {
   background-color: #161616;
   color: #faf9f5;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.25;
-  padding: 5px 4px 6px;
+  line-height: 1.2;
+  min-height: 36px;
+  padding: 4px 4px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: break-word;
 }
 
 .export-stage-footer {
@@ -800,15 +814,15 @@ body {
   font-weight: 600;
 }
 
-/* 手机小屏精准适配（卡片约 64px 见方） */
+/* 手机小屏精准适配：待排区严格一行 5 个卡片，档位区与待排区等大 */
 @media (max-width: 640px) {
   :root {
-    --card-size: 64px;
-    --label-width: 74px;
+    --card-size: 58px;
+    --label-width: 72px;
   }
 
   .page-shell {
-    padding: 14px 10px 0;
+    padding: 12px 8px 0;
   }
 
   .topbar {
@@ -842,7 +856,7 @@ body {
   }
 
   .tier-row {
-    min-height: calc(var(--card-size) + 26px);
+    min-height: calc(var(--card-size) + 28px);
   }
 
   .tier-label {
@@ -857,18 +871,20 @@ body {
   }
 
   .tier-dropzone {
-    gap: 5px;
+    gap: 4px;
     padding: 5px;
   }
 
   .rapper-name {
-    font-size: 10px;
-    padding: 3px 2px 4px;
+    font-size: 9px;
+    line-height: 1.15;
+    min-height: 25px;
+    padding: 2px 2px 3px;
   }
 
   .pool-section {
-    margin-top: 16px;
-    padding: 12px;
+    margin-top: 14px;
+    padding: 10px 8px;
   }
 
   .add-form {
@@ -877,8 +893,14 @@ body {
   }
 
   .pool-grid {
-    gap: 6px;
-    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .pool-grid .rapper-card {
+    width: 100%;
   }
 
   .modal-card {
