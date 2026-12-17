@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>从夯到拉</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 顶部栏：进度统计、右上角 GitHub 入口与主要操作 -->
+    <header class="topbar">
+      <div class="topbar-head">
+        <p class="subtitle">
+          <span id="ranked-counter">已排 0 / 154</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>拖动卡片排位，自动保存</span>
+        </p>
+
+        <a
+          id="github-link"
+          class="github-btn"
+          href="https://github.com/WZqi1105/-rapper-tier-list"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="在新窗口打开 GitHub 开源仓库"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.81-.01 3.19 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>GitHub 开源</span>
+        </a>
+      </div>
+
+      <div class="actions">
+        <button id="reset-btn" class="btn btn-secondary" type="button">清空重排</button>
+        <button id="export-btn" class="btn btn-primary" type="button">导出 PNG</button>
+      </div>
+    </header>
+
+    <!-- 分级主表（10 档英文原名，严格按参考图顺序与配色） -->
+    <main class="main-content">
+      <section class="board-frame" aria-label="分级榜单">
+        <div id="tier-board" class="tier-board">
+          <div class="tier-row" data-tier="goat">
+            <div class="tier-label tier-label--goat">
+              <span>goat</span>
+            </div>
+            <div class="tier-dropzone" id="tier-goat" data-tier="goat"></div>
+          </div>
+
+          <div class="tier-row" data-tier="amazing">
+            <div class="tier-label tier-label--amazing">
+              <span>amazing</span>
+            </div>
+            <div class="tier-dropzone" id="tier-amazing" data-tier="amazing"></div>
+          </div>
+
+          <div class="tier-row" data-tier="great">
+            <div class="tier-label tier-label--great">
+              <span>great</span>
+            </div>
+            <div class="tier-dropzone" id="tier-great" data-tier="great"></div>
+          </div>
+
+          <div class="tier-row" data-tier="good">
+            <div class="tier-label tier-label--good">
+              <span>good</span>
+            </div>
+            <div class="tier-dropzone" id="tier-good" data-tier="good"></div>
+          </div>
+
+          <div class="tier-row" data-tier="decent">
+            <div class="tier-label tier-label--decent">
+              <span>decent</span>
+            </div>
+            <div class="tier-dropzone" id="tier-decent" data-tier="decent"></div>
+          </div>
+
+          <div class="tier-row" data-tier="mid">
+            <div class="tier-label tier-label--mid">
+              <span>mid</span>
+            </div>
+            <div class="tier-dropzone" id="tier-mid" data-tier="mid"></div>
+          </div>
+
+          <div class="tier-row" data-tier="not-good">
+            <div class="tier-label tier-label--not-good">
+              <span>not good</span>
+            </div>
+            <div class="tier-dropzone" id="tier-not-good" data-tier="not-good"></div>
+          </div>
+
+          <div class="tier-row" data-tier="fucking-ass">
+            <div class="tier-label tier-label--fucking-ass">
+              <span>fucking ass</span>
+            </div>
+            <div class="tier-dropzone" id="tier-fucking-ass" data-tier="fucking-ass"></div>
+          </div>
+
+          <div class="tier-row" data-tier="unknown">
+            <div class="tier-label tier-label--unknown tier-label--long">
+              <span>haven't listened to enough/<wbr>don't know</span>
+            </div>
+            <div class="tier-dropzone" id="tier-unknown" data-tier="unknown"></div>
+          </div>
+
+          <div class="tier-row" data-tier="why-on-list">
+            <div class="tier-label tier-label--why-on-list tier-label--long">
+              <span>why did they even put you on this list</span>
+            </div>
+            <div class="tier-dropzone" id="tier-why-on-list" data-tier="why-on-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 待排区 + 搜索添加名单外歌手 -->
+      <section class="pool-section" aria-label="待排歌手">
+        <div class="pool-header">
+          <div class="pool-heading">
+            <h2>待排区</h2>
+            <span id="pool-count" class="pool-badge">154</span>
+          </div>
+
+          <form id="add-form" class="add-form" autocomplete="off">
+            <input
+              id="add-input"
+              class="add-input"
+              type="text"
+              placeholder="搜歌手名添加（如 Yeat）"
+              aria-label="输入歌手名字搜索添加"
+              maxlength="48"
+            />
+            <button id="add-btn" class="btn btn-dark-sm" type="submit">添加</button>
+          </form>
+        </div>
+
+        <p id="add-status" class="status-line" role="status" aria-live="polite"></p>
+
+        <div id="pool-list" class="pool-grid" data-tier="pool"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 清空确认弹窗 -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card modal-card--sm">
+      <h3 id="confirm-title" class="modal-title">确认清空重排？</h3>
+      <p class="modal-desc">所有已排位的歌手卡片都会放回下方待排区，自定义添加的歌手会保留。</p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn btn-secondary" type="button">取消</button>
+        <button id="confirm-ok" class="btn btn-danger" type="button">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出 PNG 预览与保存弹窗（兼容手机端长按存图 + 一键下载） -->
+  <div id="export-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="export-title" class="modal-title">导出完成</h3>
+          <p id="export-meta" class="modal-meta">高清 PNG，可直接发抖音</p>
+        </div>
+        <button id="export-close" class="close-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="export-preview-wrap">
+        <img id="export-preview-img" class="export-preview-img" alt="导出的分级榜单图片" />
+      </div>
+      <div class="modal-actions">
+        <span class="save-tip">手机端如未自动下载，可长按上方图片保存</span>
+        <a id="export-download-link" class="btn btn-primary" download="从夯到拉.png">下载 PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="vendor/Sortable.min.js"></script>
+  <script src="vendor/html2canvas.min.js"></script>
+  <script src="data/rappers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
